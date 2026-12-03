@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#140f0c">
+  <meta name="description" content="夜殿木鱼：敲一下，算一下。功德、连击、功课和宝库都记在这台设备上。">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>夜殿木鱼</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600;700&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body data-scene="night" data-skin="lacquer" data-view="altar" data-auto="off">
+  <a class="skip" href="#fish-btn">跳到木鱼</a>
+  <div class="sky" aria-hidden="true">
+    <div class="moon"></div>
+    <div class="lantern left"></div>
+    <div class="lantern right"></div>
+    <div class="pillar left"></div>
+    <div class="pillar right"></div>
+  </div>
+  <svg class="grain" aria-hidden="true">
+    <filter id="grain-filter">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"></feTurbulence>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#grain-filter)"></rect>
+  </svg>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="app">
+    <header class="top">
+      <div>
+        <h1 class="brand">夜殿木鱼</h1>
+        <p class="sub" id="streak-line">今日香火未领</p>
+      </div>
+      <button type="button" class="icon-btn" id="mute" aria-pressed="false" aria-label="关闭声音">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <path fill="currentColor" d="M4 10h3.2L12 6.2v11.6L7.2 14H4z"></path>
+          <path class="wave" d="M16 9.2a4 4 0 0 1 0 5.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+          <path class="slash" d="M6 6l12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+        </svg>
+      </button>
+    </header>
+    <main id="main">
+      <section id="view-altar" class="view altar">
+        <div class="merit-block">
+          <div class="merit-row">
+            <p class="eyebrow">功德</p>
+            <p class="seal" id="rank">凡夫</p>
+          </div>
+          <p class="merit-num" id="merit" aria-label="功德 0">0</p>
+          <p class="rank-line" id="rank-line">距居士还差 108</p>
+          <p class="merit-sub" id="merit-sub">结余 0 · 今日 +0 · 0 声</p>
+        </div>
+        <div id="stage-slot">
+          <div id="stage" class="stage">
+            <button type="button" id="fish-btn" class="fish-btn" aria-label="敲木鱼" aria-keyshortcuts="Space">
+              <svg class="mallet" viewBox="0 0 80 200" aria-hidden="true">
+                <rect x="34" y="42" width="12" height="132" rx="6" fill="#8d5a34"></rect>
+                <rect x="28" y="78" width="24" height="12" rx="3" fill="#e6c27a" opacity="0.55"></rect>
+                <rect x="10" y="16" width="60" height="34" rx="10" fill="#e2c08a"></rect>
+                <rect x="18" y="22" width="44" height="8" rx="4" fill="#f8ead0" opacity="0.8"></rect>
+              </svg>
+              <svg class="fish-svg" viewBox="0 0 420 300" aria-hidden="true">
+                <defs>
+                  <radialGradient id="bodyFill" cx="36%" cy="32%" r="75%">
+                    <stop offset="0%" stop-color="var(--hi)"></stop>
+                    <stop offset="52%" stop-color="var(--mid)"></stop>
+                    <stop offset="100%" stop-color="var(--lo)"></stop>
+                  </radialGradient>
+                </defs>
+                <ellipse class="shadow" cx="236" cy="252" rx="118" ry="16"></ellipse>
+                <path class="tail" d="M138 150c-34-30-76-22-98-42 24 30 16 54-6 78 30-8 62-6 90-18 4-6 10-12 14-18z"></path>
+                <path class="body" d="M126 154c4-66 82-108 176-96 64 8 112 50 114 100 2 54-46 100-118 102-80 2-176-34-172-106z"></path>
+                <path class="belly" d="M156 186c52 30 138 28 198-8-34 24-104 36-164 22-18-6-28-10-34-14z"></path>
+                <path class="slit" d="M178 118c50-26 118-12 150 26-40-6-86 2-120 24-16-14-24-32-30-50z"></path>
+                <path class="scale" d="M198 136c20 16 20 32 0 46"></path>
+                <path class="scale" d="M236 126c24 18 24 38 0 56"></path>
+                <path class="scale" d="M274 132c22 16 20 34 0 50"></path>
+                <path class="inlay" d="M158 108c58-36 140-30 196 20"></path>
+                <ellipse class="eye" cx="340" cy="136" rx="16" ry="14"></ellipse>
+                <ellipse class="pupil" cx="344" cy="136" rx="6.5" ry="6.5"></ellipse>
+                <circle class="glint" cx="339" cy="132" r="2.4"></circle>
+                <path class="mouth" d="M366 156c16 8 16 20 0 28"></path>
+                <path class="fin" d="M210 214c22 24 58 28 74 8-28 6-54-2-74-8z"></path>
+              </svg>
+            </button>
+            <svg id="combo-ring" class="combo-ring" viewBox="0 0 100 100" hidden aria-hidden="true">
+              <circle id="combo-circle" cx="50" cy="50" r="47"></circle>
+            </svg>
+            <div id="beat-ring" class="beat-ring" hidden></div>
+            <p id="count-num" class="count-num" hidden></p>
+            <p id="combo" class="combo" hidden></p>
+            <div class="cushion" aria-hidden="true"></div>
+            <div class="incense" aria-hidden="true"><i></i><i></i><i></i></div>
+          </div>
+        </div>
+        <p class="to-bell" id="to-bell">再 108 声到百八</p>
+        <p class="hint" id="hint">轻点木鱼，或按空格</p>
+        <button type="button" id="auto-pill" class="auto-pill" hidden>停下</button>
+      </section>
+
+      <section id="view-practice" class="view panel" hidden>
+        <h2 class="panel-title">功课</h2>
+        <p class="panel-lead">十六声。圈收到最小时敲下去。完美是 ±60 毫秒，不错是 ±130。全部完美另加 48。</p>
+        <div id="practice-slot"></div>
+        <div class="tempos" role="group" aria-label="板式">
+          <button type="button" data-bpm="72">慢板<span>72</span></button>
+          <button type="button" data-bpm="96">中板<span>96</span></button>
+          <button type="button" data-bpm="132">急板<span>132</span></button>
+        </div>
+        <p id="practice-status">选一个板式就开始。</p>
+        <p id="judge" class="judge"></p>
+        <div id="result" class="result" hidden></div>
+        <button type="button" id="stop-rhythm" class="btn ghost" hidden>停下，这局不算</button>
+      </section>
+
+      <section id="view-vault" class="view panel" hidden>
+        <h2 class="panel-title">宝库</h2>
+        <p class="panel-lead" id="vault-lead">结余用来请木鱼、殿堂和助手。</p>
+        <div id="vault-root"></div>
+      </section>
+
+      <section id="view-book" class="view panel" hidden>
+        <h2 class="panel-title">册子</h2>
+        <p class="panel-lead">功德账只写在这台浏览器里，换一台就见不到了。</p>
+        <button type="button" id="claim-btn" class="btn solid">领今日香</button>
+        <div id="book-stats" class="stats"></div>
+        <h3 class="group-title">十四日</h3>
+        <div id="book-chart" class="chart" aria-label="近十四日功德"></div>
+        <h3 class="group-title">许愿 · 88</h3>
+        <form id="wish-form">
+          <label for="wish-input">写一句短的，最多 40 字</label>
+          <div class="wish-row">
+            <input id="wish-input" maxlength="40" placeholder="例如：今晚早点睡" autocomplete="off" enterkeyhint="done">
+            <button class="btn solid" type="submit">供上</button>
+          </div>
+          <p id="wish-error" class="form-error" role="alert"></p>
+        </form>
+        <ul id="wish-list" class="wishes"></ul>
+        <h3 class="group-title" id="ach-title">成就</h3>
+        <ul id="ach-list" class="achs"></ul>
+        <h3 class="group-title">偏好</h3>
+        <label class="field" for="volume">音量 <span id="volume-out">75</span></label>
+        <input id="volume" type="range" min="0" max="100" value="75" aria-valuemin="0" aria-valuemax="100">
+        <label class="check"><input id="haptic" type="checkbox" checked>敲击震动</label>
+        <label class="check"><input id="particles" type="checkbox" checked>木屑与香灰</label>
+        <div class="btn-col">
+          <button type="button" id="export-card" class="btn solid">生成功德帖</button>
+          <button type="button" id="reset-open" class="btn ghost">清空账本</button>
+        </div>
+        <p class="fine">空格敲击 · M 静音 · 1 到 4 换页</p>
+      </section>
+    </main>
+    <nav class="dock" aria-label="主页">
+      <button type="button" data-view="altar" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="1.6"></circle><circle cx="12" cy="12" r="2" fill="currentColor"></circle></svg>
+        道场
+      </button>
+      <button type="button" data-view="practice" aria-current="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8M9 4v3l-4 12h14L15 7V4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path><path d="M9 14h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>
+        功课
+      </button>
+      <button type="button" data-view="vault" aria-current="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16v8H4zM7 10V8a5 5 0 0 1 10 0v2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path><circle cx="12" cy="14" r="1.2" fill="currentColor"></circle></svg>
+        宝库
+      </button>
+      <button type="button" data-view="book" aria-current="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h11a2 2 0 0 1 2 2v12H8a2 2 0 0 0-2 2V5z" fill="none" stroke="currentColor" stroke-width="1.6"></path></svg>
+        册子
+      </button>
+    </nav>
+    <noscript class="noscript"><p>需要打开 JavaScript，木鱼才敲得响。</p></noscript>
+  </div>
+
+  <div id="floats"></div>
+  <div id="toasts" aria-live="polite"></div>
+
+  <dialog id="slip" aria-labelledby="slip-title" closedby="any">
+    <div class="paper">
+      <div class="chop" aria-hidden="true">香</div>
+      <p class="eyebrow">今日香火</p>
+      <h2 id="slip-title">连续第 <span id="slip-streak">1</span> 日</h2>
+      <p class="slip-reward" id="slip-reward">+16</p>
+      <p class="muted">领了再敲。今天的账从这里开始。</p>
+      <div class="paper-actions">
+        <button type="button" class="btn ghost" id="slip-later">先不领</button>
+        <button type="button" class="btn solid" id="slip-claim">收下</button>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="reset-dialog" aria-labelledby="reset-title" closedby="any">
+    <div class="paper">
+      <h3 id="reset-title">清空账本</h3>
+      <p class="muted">功德、皮肤、愿望和签到都会消失，而且找不回来。</p>
+      <div class="paper-actions">
+        <button type="button" class="btn ghost" id="reset-no">留下</button>
+        <button type="button" class="btn solid" id="reset-yes">清空</button>
+      </div>
+    </div>
+  </dialog>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "夜殿木鱼",
+  "short_name": "木鱼",
+  "description": "敲一下，算一下。功德、连击、功课和宝库都记在这台设备上。",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#140f0c",
+  "theme_color": "#140f0c",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
