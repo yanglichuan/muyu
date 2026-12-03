@@ -2,6 +2,8 @@
 
 敲一下，算一下。功德记在这台浏览器里，换一台就见不到。
 
+打开就能敲：[yanglichuan.github.io/muyu](https://yanglichuan.github.io/muyu/)
+
 <p>
   <img src="screenshots/altar.png" alt="晨钟殿里的赤金木鱼" width="720">
 </p>
