@@ -1,2 +1,14 @@
+*.iml
+.gradle
+.kotlin
+/local.properties
+/.idea/
 .DS_Store
-node_modules/
+/build
+/app/build
+/app/.cxx
+/captures
+.externalNativeBuild
+.cxx
+*.apk
+*.aab

@@ -1,65 +1,34 @@
 # 夜殿木鱼
 
-敲一下，算一下。功德记在这台浏览器里，换一台就见不到。
-
-打开就能敲：[yanglichuan.github.io/muyu](https://yanglichuan.github.io/muyu/)
+一款装在手机里的木鱼。敲击、功课、功德和愿望都留在本机，不联网。
 
 <p>
-  <img src="screenshots/altar.png" alt="晨钟殿里的赤金木鱼" width="720">
+  <img src="screenshots/altar.png" width="220" alt="道场">
+  <img src="screenshots/practice.png" width="220" alt="功课">
+  <img src="screenshots/vault.png" width="220" alt="宝库">
+  <img src="screenshots/book.png" width="220" alt="册子">
 </p>
 
 ## 能做什么
 
-- **敲木鱼。** 点按、空格或回车。敲得密会连击，连击越高，每一声的功德越多，最多十倍。偶尔打出「善哉」。
-- **百八。** 每满 108 声，磬响一次，额外加功德。
-- **今日香火。** 每天领一次。连续来，香火和奖励一起涨，第七天有成就。
-- **功课。** 慢板、中板、急板各十六声。圈收到最小时敲下去。完美 ±60 毫秒，不错 ±130 毫秒。十六声全在点上，另加 48。
-- **宝库。** 用结余请木鱼、换殿堂、换敲法，或者请小僧、行者、木鱼阵替你敲。自动敲不抢你的连击。
-- **许愿。** 88 功德写一句，还愿时退回 18。
-- **册子。** 十四日、成就、音量、震动、木屑。可以生成功德帖，也可以清空重来。
+- **道场**：点下去就响。连击要在 0.7 秒里接上，越稳加成越高，偶尔会出善哉。每满 108 下，额外结一笔百八。
+- **功课**：慢板、中板、急板三档。先听三声，再敲十六声。正好、还行、错过都算数，十六声全中另有圆满。中途离开，这一轮不算。
+- **宝库**：用结余请木鱼、殿堂、声音和助手。请回来就换上。助手自己敲，不抢你的连击。
+- **册子**：每日一炷香、十四日账、愿望和成就。许愿 88，还愿退回 18。合上账本会清空，会先问一句。
 
-称号从凡夫走到居士、沙弥、比丘、首座、方丈，再往后是木鱼本鱼。
+静音、震动和星点都在册子里。账本存在应用自己的存储里。
 
-## 怎么敲
+## 编译
 
-| 按键 | 作用 |
-| --- | --- |
-| 空格 / 回车 | 敲木鱼。功课进行时，空格用来跟拍 |
-| M | 静音 |
-| 1 到 4 | 道场、功课、宝库、册子 |
-| Esc | 关上纸条 |
-
-手机上直接点木鱼。可以加到主屏幕，打开就是一整面殿。
-
-## 跑起来
-
-不需要构建。
+需要 Android SDK 35、JDK 17。
 
 ```bash
-npm test
-npm start
+./gradlew testDebugUnitTest assembleDebug
+adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-测试只覆盖功德账。`npm start` 会在 4173 端口把页面开出来，浏览器打开 [http://127.0.0.1:4173](http://127.0.0.1:4173)。也可以直接打开 `index.html`。
+包名是 `com.muyu.app`。调试包会装成 `com.muyu.app.debug`，最低系统是 Android 8.0。
 
-## 画面
+## 许可
 
-<p>
-  <img src="screenshots/mobile.png" alt="手机上的木鱼" width="280">
-</p>
-
-<p>
-  <img src="screenshots/vault.png" alt="宝库" width="720">
-</p>
-
-<p>
-  <img src="screenshots/practice.png" alt="功课" width="720">
-</p>
-
-<p>
-  <img src="screenshots/book.png" alt="册子" width="720">
-</p>
-
-## 账本
-
-全部写在 `localStorage`，键名是 `muyu.save.v1`。没有账号，也没有服务器。清掉站点数据，功德就没了。
+[MIT](LICENSE)
